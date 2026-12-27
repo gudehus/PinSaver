@@ -154,7 +154,8 @@ final class Viewer {
         state.wake()
 
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            if event.modifierFlags.contains(.command) { return event }
+            // Command combinations belong to the menus, except ⌘⌫, which deletes like ⌫.
+            if event.modifierFlags.contains(.command) && event.keyCode != 51 { return event }
             switch event.keyCode {
             case 53: self?.close()                          // Esc
             case 123: state.step(-1)                        // left

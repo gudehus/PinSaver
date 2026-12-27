@@ -229,7 +229,7 @@ struct ContentView: View {
             }
             ToolbarItem(id: "delete", placement: .primaryAction) {
                 Button { confirmDelete = true } label: { Label("Delete", systemImage: "trash") }
-                    .help("Delete selected images (⌫)")
+                    .help("Delete selected images (⌫, without asking ⌘⌫)")
                     .disabled(library.marked.isEmpty)
             }
             ToolbarItem(id: "photos", placement: .primaryAction) {
@@ -315,6 +315,9 @@ struct ContentView: View {
                 .keyboardShortcut("a", modifiers: .command)
             Button("Delete") { confirmDelete = true }
                 .keyboardShortcut(.delete, modifiers: [])
+                .disabled(library.marked.isEmpty)
+            Button("Delete Without Asking") { library.delete(Array(library.marked)) }
+                .keyboardShortcut(.delete, modifiers: .command)
                 .disabled(library.marked.isEmpty)
             Button("Info") { showInfo.toggle() }
                 .keyboardShortcut("i", modifiers: .command)

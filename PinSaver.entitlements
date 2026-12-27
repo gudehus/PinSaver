@@ -5,5 +5,8 @@
 	<!-- Needed with the hardened runtime to add images to Photos. -->
 	<key>com.apple.security.personal-information.photos-library</key>
 	<true/>
+	<!-- Needed with the hardened runtime to let the Finder delete images. -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
 </dict>
 </plist>

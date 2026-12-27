@@ -54,6 +54,17 @@ struct Album: Identifiable, Hashable {
     var id: String { name }
 }
 
+/// Collects why each way of deleting a file failed, for the error message.
+struct DeleteError: LocalizedError {
+    let steps: [String]
+    var errorDescription: String? { steps.joined(separator: "\n") }
+}
+
+private func describe(_ error: Error) -> String {
+    let details = error as NSError
+    return "\(details.localizedDescription) (\(details.domain) \(details.code))"
+}
+
 /// State of one main window. Every tab has its own instance.
 @MainActor
 final class Library: ObservableObject {
@@ -170,7 +181,7 @@ final class Library: ObservableObject {
                 }
             }
             do {
-                try discard(folder)
+                do { try discard(folder) } catch { try deleteWithFinder([folder], after: error) }
             } catch {
                 self.error = "The folder couldn’t be deleted: \(error.localizedDescription)"
                 return
@@ -232,6 +243,7 @@ final class Library: ObservableObject {
     /// Moves a file or folder to the Trash.
     /// Some macOS 26 versions refuse `trashItem` for files in iCloud Drive although the Finder can
     /// delete them. In that case the item is moved into the user's Trash folder directly.
+    /// If that fails as well, callers ask the Finder, see `deleteWithFinder`.
     private func discard(_ url: URL) throws {
         do {
             try FileManager.default.trashItem(at: url, resultingItemURL: nil)
@@ -240,9 +252,7 @@ final class Library: ObservableObject {
             do {
                 try moveToTrashFolder(url)
             } catch {
-                NSLog("PinSaver: trashItem failed: %@; moving to the Trash folder failed: %@",
-                      String(describing: trashError), String(describing: error))
-                throw trashError
+                throw DeleteError(steps: ["Trash: " + describe(trashError), "Move: " + describe(error)])
             }
         }
     }
@@ -262,6 +272,31 @@ final class Library: ObservableObject {
             do { try FileManager.default.moveItem(at: source, to: target) } catch { moveError = error }
         }
         if let error = moveError ?? coordinationError { throw error }
+    }
+
+    /// Last resort: lets the Finder delete the items, all in one request.
+    /// macOS asks once whether PinSaver may control the Finder.
+    private func deleteWithFinder(_ urls: [URL], after earlier: Error) throws {
+        let items = urls.map { url -> String in
+            let path = url.path.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
+            return "POSIX file \"\(path)\""
+        }
+        let source = """
+        set theItems to {\(items.joined(separator: ", "))}
+        with timeout of 600 seconds
+            tell application "Finder" to delete theItems
+        end timeout
+        """
+        var info: NSDictionary?
+        NSAppleScript(source: source)?.executeAndReturnError(&info)
+        // What counts is whether the files are gone, not what the Finder answers.
+        if !urls.contains(where: { CloudFiles.exists($0) }) { return }
+        let message = info?[NSAppleScript.errorMessage] as? String ?? "the file is still there"
+        let number = info?[NSAppleScript.errorNumber] as? Int ?? 0
+        let steps = (earlier as? DeleteError)?.steps ?? ["Trash: " + describe(earlier)]
+        let failure = DeleteError(steps: steps + ["Finder: \(message) (\(number))"])
+        NSLog("PinSaver: deleting failed: %@", failure.localizedDescription)
+        throw failure
     }
 
     private func subfolders(_ url: URL) -> [URL] {
@@ -364,22 +399,32 @@ final class Library: ObservableObject {
     /// Moves images to the Trash and remembers their checksums so they are not downloaded again.
     func delete(_ urls: [URL]) {
         var hashes: [String] = []
-        var failures = 0
-        var reason = ""
+        var refused: [(url: URL, hash: String?)] = []
+        var firstError: Error?
         for url in urls {
-            let data = CloudFiles.data(url)
+            // Checksum first: afterwards the file is gone.
+            let hash = CloudFiles.data(url).map { DeletedList.hash($0) }
             do {
                 try discard(url)
-                if let data = data { hashes.append(DeletedList.hash(data)) }
+                if let hash = hash { hashes.append(hash) }
             } catch {
-                failures += 1
-                let details = error as NSError
-                reason = "\(details.localizedDescription) (\(details.domain) \(details.code))"
+                refused.append((url, hash))
+                if firstError == nil { firstError = error }
+            }
+        }
+        var failures = 0
+        var reason = ""
+        if let firstError = firstError {
+            do { try deleteWithFinder(refused.map { $0.url }, after: firstError) }
+            catch { reason = error.localizedDescription }
+            for item in refused {
+                if CloudFiles.exists(item.url) { failures += 1 }
+                else if let hash = item.hash { hashes.append(hash) }
             }
         }
         do { try DeletedList(base: base).add(hashes) }
         catch { self.error = "The deletion list couldn’t be saved: \(error.localizedDescription)" }
-        if failures > 0 { self.error = "\(failures) image(s) couldn’t be deleted. \(reason)" }
+        if failures > 0 { self.error = "\(failures) image(s) couldn’t be deleted.\n\(reason)" }
         marked.subtract(urls)
         reloadAlbums()
         announce()

@@ -77,6 +77,8 @@ Pins that are on no board are stored in the folder `No board`.
 
 Deleting in PinSaver moves files to the Trash and records a checksum, so the image is not downloaded again. Images you delete in the Finder are not downloaded again either, because PinSaver remembers what it has already fetched. To get one back, restore it from the Trash into its folder.
 
+If macOS refuses to move a file to the Trash, which can happen in iCloud Drive, PinSaver asks the Finder to do it. macOS then asks once whether PinSaver may control the Finder.
+
 Deleting an account can keep or remove its images. If you remove them, a later download fetches them again.
 
 ## Keyboard and mouse
@@ -89,6 +91,7 @@ Deleting an account can keep or remove its images. If you remove them, a later d
 | Full screen | Double-click |
 | Image details | ⌘I |
 | Delete selected images | ⌫ |
+| Delete without asking | ⌘⌫ |
 | Larger or smaller thumbnails | ⌘+, ⌘−, pinch |
 | New tab | ⌘T |
 | In full screen | ← → Space to browse, I for details, ⌫ to delete, Esc or double-click to leave |
