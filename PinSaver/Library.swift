@@ -18,22 +18,23 @@ enum SortKey: String, CaseIterable, Identifiable {
     /// Name shown in the user interface.
     var title: String {
         switch self {
-        case .pinDate: return "Pin date"
-        case .loadDate: return "Date downloaded"
-        case .title: return "Title"
-        case .source: return "Source"
-        case .saves: return "Saves"
-        case .resolution: return "Resolution"
-        case .size: return "File size"
-        case .name: return "File name"
+        case .pinDate: return String(localized: "Pin date")
+        case .loadDate: return String(localized: "Date downloaded")
+        case .title: return String(localized: "Title")
+        case .source: return String(localized: "Source")
+        case .saves: return String(localized: "Saves")
+        case .resolution: return String(localized: "Resolution")
+        case .size: return String(localized: "File size")
+        case .name: return String(localized: "File name")
         }
     }
 }
 
 /// Folder name as shown in the user interface; the name on disk is not changed.
 func folderTitle(_ name: String) -> String {
-    if name == allPins { return "All Pins" }
-    if name == looseFolder + looseSuffix { return "No board (loose)" }
+    if name == allPins { return String(localized: "All Pins") }
+    if name == looseFolder { return String(localized: "No board") }
+    if name == looseFolder + looseSuffix { return String(localized: "No board (loose)") }
     return name
 }
 
@@ -183,7 +184,7 @@ final class Library: ObservableObject {
             do {
                 do { try discard(folder) } catch { try deleteWithFinder([folder], after: error) }
             } catch {
-                self.error = "The folder couldn’t be deleted: \(error.localizedDescription)"
+                self.error = String(localized: "The folder couldn’t be deleted: \(error.localizedDescription)")
                 return
             }
             // Allow downloading again if the account is added again.
@@ -252,7 +253,7 @@ final class Library: ObservableObject {
             do {
                 try moveToTrashFolder(url)
             } catch {
-                throw DeleteError(steps: ["Trash: " + describe(trashError), "Move: " + describe(error)])
+                throw DeleteError(steps: [String(localized: "Trash: \(describe(trashError))"), String(localized: "Move: \(describe(error))")])
             }
         }
     }
@@ -291,10 +292,10 @@ final class Library: ObservableObject {
         NSAppleScript(source: source)?.executeAndReturnError(&info)
         // What counts is whether the files are gone, not what the Finder answers.
         if !urls.contains(where: { CloudFiles.exists($0) }) { return }
-        let message = info?[NSAppleScript.errorMessage] as? String ?? "the file is still there"
+        let message = info?[NSAppleScript.errorMessage] as? String ?? String(localized: "the file is still there")
         let number = info?[NSAppleScript.errorNumber] as? Int ?? 0
-        let steps = (earlier as? DeleteError)?.steps ?? ["Trash: " + describe(earlier)]
-        let failure = DeleteError(steps: steps + ["Finder: \(message) (\(number))"])
+        let steps = (earlier as? DeleteError)?.steps ?? [String(localized: "Trash: \(describe(earlier))")]
+        let failure = DeleteError(steps: steps + [String(localized: "Finder: \(message) (\(number))")])
         NSLog("PinSaver: deleting failed: %@", failure.localizedDescription)
         throw failure
     }
@@ -423,8 +424,8 @@ final class Library: ObservableObject {
             }
         }
         do { try DeletedList(base: base).add(hashes) }
-        catch { self.error = "The deletion list couldn’t be saved: \(error.localizedDescription)" }
-        if failures > 0 { self.error = "\(failures) image(s) couldn’t be deleted.\n\(reason)" }
+        catch { self.error = String(localized: "The deletion list couldn’t be saved: \(error.localizedDescription)") }
+        if failures > 0 { self.error = String(localized: "\(failures) image(s) couldn’t be deleted.\n\(reason)") }
         marked.subtract(urls)
         reloadAlbums()
         announce()

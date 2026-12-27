@@ -1,0 +1,154 @@
+/* German user interface. Keys are the English texts in the source code;
+   %lld stands for a number and %@ for a text. */
+
+/* General */
+"OK" = "OK";
+"Cancel" = "Abbrechen";
+"Close" = "Schließen";
+"Error" = "Fehler";
+"Photos" = "Fotos";
+"Show in Finder" = "Im Finder zeigen";
+
+/* Menus and windows */
+"PinSaver" = "PinSaver";
+"New Tab" = "Neuer Tab";
+"Zoom In" = "Größer";
+"Zoom Out" = "Kleiner";
+"PinSaver Help" = "PinSaver-Hilfe";
+"PinSaver on GitHub" = "PinSaver auf GitHub";
+
+/* Settings */
+"Storage location" = "Speicherort";
+"Choose …" = "Auswählen …";
+
+/* Accounts */
+"Accounts" = "Accounts";
+"Sign In …" = "Anmelden …";
+"Add Account …" = "Account hinzufügen …";
+"Delete Account …" = "Account löschen …";
+"%@ Pins" = "%@ Pins";
+"%@ images downloaded" = "%@ Bilder geladen";
+"Delete account “%@”?" = "Account „%@“ löschen?";
+"Delete Account and All Images" = "Account und alle Bilder löschen";
+"Delete Account Only, Keep Images" = "Nur Account löschen, Bilder behalten";
+"Also delete all downloaded images (%lld)? They will be moved to the Trash." = "Auch alle geladenen Bilder (%lld) löschen? Sie werden in den Papierkorb gelegt.";
+
+/* Folders */
+"All Pins" = "Alle Pins";
+"No board" = "Ohne Pinnwand";
+"No board (loose)" = "Ohne Pinnwand (lose)";
+
+/* Toolbar */
+"Download" = "Laden";
+"Download images of the selected account" = "Bilder des ausgewählten Accounts laden";
+"Stop" = "Stopp";
+"Cancel download" = "Laden abbrechen";
+"Reload" = "Aktualisieren";
+"Rescan folder" = "Ordner neu einlesen";
+"Sort" = "Sortieren";
+"Sort by" = "Sortieren nach";
+"Order" = "Reihenfolge";
+"Ascending" = "Aufsteigend";
+"Descending" = "Absteigend";
+"Full Screen" = "Vollbild";
+"Full screen (double-click an image)" = "Vollbild (Doppelklick auf ein Bild)";
+"Delete" = "Löschen";
+"Delete Without Asking" = "Ohne Nachfrage löschen";
+"Delete selected images (⌫, without asking ⌘⌫)" = "Ausgewählte Bilder löschen (⌫, ohne Nachfrage ⌘⌫)";
+"Add to Photos Album" = "In Fotos-Album legen";
+"Add selected images to the “PinSaver” album in Photos" = "Ausgewählte Bilder in das Album „PinSaver“ in Fotos legen";
+"Info" = "Info";
+"Information" = "Informationen";
+"Image details (⌘I)" = "Angaben zum Bild (⌘I)";
+"Settings" = "Einstellungen";
+"Settings (⌘,)" = "Einstellungen (⌘,)";
+"Select All" = "Alle auswählen";
+"Log" = "Protokoll";
+
+/* Image grid */
+"%lld images, %lld selected" = "%lld Bilder, %lld ausgewählt";
+"Image size (⌘+ / ⌘−)" = "Bildgröße (⌘+ / ⌘−)";
+
+/* Deleting */
+"Move %lld image(s) to the Trash? They won’t be downloaded again." = "%lld Bild(er) in den Papierkorb legen? Sie werden nicht erneut geladen.";
+"Move to Trash" = "In den Papierkorb legen";
+"%lld image(s) couldn’t be deleted.\n%@" = "%lld Bild(er) konnten nicht gelöscht werden.\n%@";
+"The folder couldn’t be deleted: %@" = "Der Ordner konnte nicht gelöscht werden: %@";
+"The deletion list couldn’t be saved: %@" = "Die Liste der gelöschten Bilder konnte nicht gespeichert werden: %@";
+"Trash: %@" = "Papierkorb: %@";
+"Move: %@" = "Verschieben: %@";
+"Finder: %@ (%lld)" = "Finder: %@ (%lld)";
+"the file is still there" = "die Datei ist noch da";
+
+/* Full screen */
+"Back" = "Zurück";
+"Next" = "Weiter";
+"Info (I)" = "Info (I)";
+"Close (Esc)" = "Schließen (Esc)";
+"%lld / %lld selected" = "%lld / %lld ausgewählt";
+
+/* Sort orders and image details */
+"Title" = "Titel";
+"Description" = "Beschreibung";
+"Alt text" = "Alternativtext";
+"Pin date" = "Pin-Datum";
+"Pinned by" = "Gepinnt von";
+"Creator" = "Ersteller";
+"Source" = "Quelle";
+"Saves" = "Gemerkt";
+"Dominant color" = "Hauptfarbe";
+"Pin ID" = "Pin-ID";
+"Folder" = "Ordner";
+"File name" = "Dateiname";
+"Date downloaded" = "Ladedatum";
+"Dimensions" = "Abmessungen";
+"Resolution" = "Auflösung";
+"File size" = "Dateigröße";
+"Camera" = "Kamera";
+"Taken" = "Aufgenommen";
+"%lld × %lld pixels" = "%lld × %lld Pixel";
+"No image selected." = "Kein Bild ausgewählt.";
+"%lld images selected" = "%lld Bilder ausgewählt";
+"Various" = "Verschiedene";
+"No Pinterest details yet. Run “Download” once for this account to add them without downloading images again." = "Noch keine Angaben von Pinterest. Klick für diesen Account einmal auf „Laden“, um sie zu ergänzen. Vorhandene Bilder werden nicht erneut geladen.";
+"Open Pin" = "Pin öffnen";
+"Open Source" = "Quelle öffnen";
+
+/* Photos */
+"PinSaver may not access Photos. Allow full access in System Settings." = "PinSaver darf nicht auf Fotos zugreifen. Erlaube den vollen Zugriff in den Systemeinstellungen.";
+"%lld added to the “PinSaver” album, %lld already there, %lld errors." = "%lld in das Album „PinSaver“ gelegt, %lld schon vorhanden, %lld Fehler.";
+"The album could not be created: %@" = "Das Album konnte nicht angelegt werden: %@";
+
+/* Sign-in */
+"Sign in to Pinterest" = "Bei Pinterest anmelden";
+"Signed in. Now click “Save Sign-in”." = "Angemeldet. Klick jetzt auf „Anmeldung sichern“.";
+"Email and password were filled in from the keychain. Click “Log in” on the page." = "E-Mail und Passwort wurden aus dem Schlüsselbund eingesetzt. Klick auf der Seite auf „Anmelden“.";
+"Enter your email and password directly on the Pinterest page. For passwords from the Passwords app, right-click the field, then choose AutoFill." = "Gib E-Mail und Passwort direkt auf der Pinterest-Seite ein. Für Passwörter aus der App „Passwörter“ klick mit rechts in das Feld und wähl „Automatisch ausfüllen“.";
+"Remember email and password in the keychain and fill them in next time" = "E-Mail und Passwort im Schlüsselbund merken und nächstes Mal einsetzen";
+"Profile name:" = "Profilname:";
+"Name from pinterest.com/name" = "Name aus pinterest.com/name";
+"Add Without Sign-in" = "Ohne Anmeldung hinzufügen";
+"Save Sign-in" = "Anmeldung sichern";
+"Profile name not recognized." = "Profilname nicht erkannt.";
+"The keychain refused to save." = "Der Schlüsselbund hat das Sichern abgelehnt.";
+
+/* Download status and log */
+"This account is already being downloaded in another tab." = "Dieser Account wird schon in einem anderen Tab geladen.";
+"Reading boards …" = "Pinnwände werden gelesen …";
+"Done" = "Fertig";
+"Cancelled" = "Abgebrochen";
+"Error: %@" = "Fehler: %@";
+"%lld new, %lld already there, %lld deleted, %lld pins without image, %lld errors · %lld pins checked" = "%lld neu, %lld schon vorhanden, %lld gelöscht, %lld Pins ohne Bild, %lld Fehler · %lld Pins abgefragt";
+"The list of downloaded images can’t be opened." = "Die Liste der geladenen Bilder lässt sich nicht öffnen.";
+"No saved sign-in: public boards only." = "Keine gespeicherte Anmeldung: nur öffentliche Pinnwände.";
+"Your sign-in has expired. Please sign in again." = "Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.";
+"%lld entries in the profile" = "%lld Einträge im Profil";
+"Board: %@" = "Pinnwand: %@";
+"All pins of the profile" = "Alle Pins des Profils";
+"could not load: %@" = "nicht ladbar: %@";
+"Invalid request" = "Ungültige Anfrage";
+"Access denied (%lld). Please sign in again." = "Zugriff verweigert (%lld). Bitte melde dich neu an.";
+"Not found. Is the profile name correct?" = "Nicht gefunden. Stimmt der Profilname?";
+"Pinterest is rate limiting (429). Try again later." = "Pinterest bremst die Abfragen (429). Versuch es später noch einmal.";
+"Pinterest error %lld" = "Pinterest-Fehler %lld";
+"Unexpected response from Pinterest" = "Unerwartete Antwort von Pinterest";

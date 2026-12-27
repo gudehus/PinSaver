@@ -70,7 +70,7 @@ struct InfoPanel: View {
             folderTitle(url.deletingLastPathComponent().lastPathComponent),
             url.lastPathComponent,
             file.loaded?.formatted(date: .long, time: .shortened),
-            file.width.flatMap { w in file.height.map { "\(w) × \($0) pixels" } },
+            file.width.flatMap { w in file.height.map { String(localized: "\(w) × \($0) pixels") } },
             file.size.map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) },
             file.camera, file.taken
         ]
@@ -121,7 +121,7 @@ struct InfoPanel: View {
         .task(id: urls) {
             shared = nil
             let items = urls.map { ($0, library.meta(for: $0)) }
-            let various = "Various"
+            let various = String(localized: "Various")
             let work = Task.detached { () -> [String?] in
                 var result = Self.values(items[0].0, items[0].1)
                 var differs = Set<Int>()

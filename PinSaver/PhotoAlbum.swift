@@ -12,7 +12,7 @@ enum PhotoAlbum {
     /// Returns a message describing the result.
     static func add(_ urls: [URL]) async -> String {
         guard await PHPhotoLibrary.requestAuthorization(for: .readWrite) == .authorized else {
-            return "PinSaver may not access Photos. Allow full access in System Settings."
+            return String(localized: "PinSaver may not access Photos. Allow full access in System Settings.")
         }
         do {
             let album = try await album()
@@ -42,9 +42,9 @@ enum PhotoAlbum {
                     failed += 1
                 }
             }
-            return "\(added) added to the “PinSaver” album, \(skipped) already there, \(failed) errors."
+            return String(localized: "\(added) added to the “PinSaver” album, \(skipped) already there, \(failed) errors.")
         } catch {
-            return "The album could not be created: \(error.localizedDescription)"
+            return String(localized: "The album could not be created: \(error.localizedDescription)")
         }
     }
 

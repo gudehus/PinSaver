@@ -1,0 +1,3 @@
+/* English is the language of the source code, so the keys are the texts.
+   This file only tells macOS that the app is available in English. */
+"OK" = "OK";

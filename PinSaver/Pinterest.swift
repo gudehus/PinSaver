@@ -42,7 +42,7 @@ final class PinterestAPI {
         allowed.insert(charactersIn: "-._~")
         let query = String(decoding: data, as: UTF8.self).addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
         guard let url = URL(string: "https://www.pinterest.com/resource/\(resource)Resource/get/?data=\(query)&source_url=") else {
-            throw PinterestError(message: "Invalid request")
+            throw PinterestError(message: String(localized: "Invalid request"))
         }
         var request = URLRequest(url: url)
         request.setValue("application/json, text/javascript, */*, q=0.01", forHTTPHeaderField: "Accept")
@@ -56,10 +56,10 @@ final class PinterestAPI {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: body)) as? JSON
         guard status < 400, let result = json else {
-            if status == 401 || status == 403 { throw PinterestError(message: "Access denied (\(status)). Please sign in again.") }
-            if status == 404 { throw PinterestError(message: "Not found. Is the profile name correct?") }
-            if status == 429 { throw PinterestError(message: "Pinterest is rate limiting (429). Try again later.") }
-            throw PinterestError(message: "Pinterest error \(status)")
+            if status == 401 || status == 403 { throw PinterestError(message: String(localized: "Access denied (\(status)). Please sign in again.")) }
+            if status == 404 { throw PinterestError(message: String(localized: "Not found. Is the profile name correct?")) }
+            if status == 429 { throw PinterestError(message: String(localized: "Pinterest is rate limiting (429). Try again later.")) }
+            throw PinterestError(message: String(localized: "Pinterest error \(status)"))
         }
         return result
     }
@@ -74,7 +74,7 @@ final class PinterestAPI {
             let response = json["resource_response"] as? JSON
             var items = response?["data"] as? [JSON]
             if items == nil { items = (response?["data"] as? JSON)?["results"] as? [JSON] }
-            guard let list = items else { throw PinterestError(message: "Unexpected response from Pinterest") }
+            guard let list = items else { throw PinterestError(message: String(localized: "Unexpected response from Pinterest")) }
             try await handle(list)
             let bookmarks = ((json["resource"] as? JSON)?["options"] as? JSON)?["bookmarks"] as? [String]
             guard let next = bookmarks?.first, next != "-end-", !next.hasPrefix("Y2JOb25lO"), next != last else { return }

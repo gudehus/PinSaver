@@ -68,23 +68,23 @@ final class Downloader: ObservableObject, Identifiable {
     func start(base: URL, finished: @escaping () -> Void) {
         guard !running else { return }
         if !Downloader.active.insert(account.lowercased()).inserted {
-            status = "This account is already being downloaded in another tab."
+            status = String(localized: "This account is already being downloaded in another tab.")
             return
         }
         running = true
         new = 0; present = 0; removed = 0; failedBoards = 0
         handled = []; failedImages = []; seenPins = []; emptyPins = []; onDisk = []
         log = []
-        status = "Reading boards …"
+        status = String(localized: "Reading boards …")
         task = Task {
-            var prefix = "Done"
+            var prefix = String(localized: "Done")
             do {
                 try await work(account: account, base: base)
             } catch {
                 if Task.isCancelled {
-                    prefix = "Cancelled"
+                    prefix = String(localized: "Cancelled")
                 } else {
-                    prefix = "Error: \(error.localizedDescription)"
+                    prefix = String(localized: "Error: \(error.localizedDescription)")
                     report(prefix)
                 }
             }
@@ -96,7 +96,7 @@ final class Downloader: ObservableObject, Identifiable {
     }
 
     private var summary: String {
-        "\(new) new, \(present) already there, \(removed) deleted, \(emptyPins.count) pins without image, \(failedImages.count + failedBoards) errors · \(seenPins.count) pins checked"
+        String(localized: "\(new) new, \(present) already there, \(removed) deleted, \(emptyPins.count) pins without image, \(failedImages.count + failedBoards) errors · \(seenPins.count) pins checked")
     }
 
     private func collectFiles(_ folder: URL) {
@@ -124,7 +124,7 @@ final class Downloader: ObservableObject, Identifiable {
         let accountDir = base.appendingPathComponent(account)
         try fm.createDirectory(at: accountDir, withIntermediateDirectories: true)
         guard let archive = Archive(base: base) else {
-            throw PinterestError(message: "The list of downloaded images can’t be opened.")
+            throw PinterestError(message: String(localized: "The list of downloaded images can’t be opened."))
         }
         renameLegacyFolder(accountDir)
         moveLooseImages(accountDir)
@@ -134,14 +134,14 @@ final class Downloader: ObservableObject, Identifiable {
 
         let cookies = Session.load(account: account)
         let api = PinterestAPI(cookies: cookies ?? [])
-        if cookies == nil { report("No saved sign-in: public boards only.") }
+        if cookies == nil { report(String(localized: "No saved sign-in: public boards only.")) }
         let deleted = DeletedList(base: base).load()
 
         let boards = try await api.boards(user: account)
         if cookies != nil && !api.loggedIn {
-            throw PinterestError(message: "Your sign-in has expired. Please sign in again.")
+            throw PinterestError(message: String(localized: "Your sign-in has expired. Please sign in again."))
         }
-        report("\(boards.count) entries in the profile")
+        report(String(localized: "\(boards.count) entries in the profile"))
 
         for board in boards {
             try Task.checkCancellation()
@@ -149,7 +149,7 @@ final class Downloader: ObservableObject, Identifiable {
             let name = text(board["name"])
             if id.isEmpty || name.isEmpty { continue }
             let folder = accountDir.appendingPathComponent(safe(name))
-            report("Board: \(name)")
+            report(String(localized: "Board: \(name)"))
             do {
                 try await api.boardPins(id) { pins in
                     try await self.save(pins, to: folder, api: api, archive: archive, deleted: deleted)
@@ -169,7 +169,7 @@ final class Downloader: ObservableObject, Identifiable {
             }
         }
 
-        report("All pins of the profile")
+        report(String(localized: "All pins of the profile"))
         try await api.userPins(account) { pins in
             try await self.save(pins, to: accountDir.appendingPathComponent(looseFolder), api: api, archive: archive, deleted: deleted)
         }
@@ -251,7 +251,7 @@ final class Downloader: ObservableObject, Identifiable {
                     try Task.checkCancellation()
                     // A second attempt is possible; the failure is only counted once.
                     if failedImages.insert(image.key).inserted {
-                        report("  " + "could not load: \(image.url)")
+                        report("  " + String(localized: "could not load: \(image.url)"))
                     }
                 }
             }

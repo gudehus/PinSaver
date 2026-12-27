@@ -1,0 +1,3 @@
+/* Shown by macOS when it asks for permission. */
+"NSPhotoLibraryUsageDescription" = "PinSaver legt die ausgewählten Bilder in das Album „PinSaver“ in Fotos.";
+"NSAppleEventsUsageDescription" = "PinSaver bittet den Finder, Bilder in den Papierkorb zu legen, wenn macOS es nicht selbst zulässt.";

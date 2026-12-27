@@ -147,9 +147,9 @@ struct LoginSheet: View {
     private var key: String { "login:" + account.lowercased() }
 
     private var hint: String {
-        if model.loggedIn { return "Signed in. Now click “Save Sign-in”." }
-        if model.filled { return "Email and password were filled in from the keychain. Click “Log in” on the page." }
-        return "Enter your email and password directly on the Pinterest page. For passwords from the Passwords app, right-click the field, then choose AutoFill."
+        if model.loggedIn { return String(localized: "Signed in. Now click “Save Sign-in”.") }
+        if model.filled { return String(localized: "Email and password were filled in from the keychain. Click “Log in” on the page.") }
+        return String(localized: "Enter your email and password directly on the Pinterest page. For passwords from the Passwords app, right-click the field, then choose AutoFill.")
     }
 
     var body: some View {
@@ -211,11 +211,11 @@ struct LoginSheet: View {
 
     private func finish(withSession: Bool) {
         let clean = profileName(name)
-        if clean.isEmpty { message = "Profile name not recognized."; return }
+        if clean.isEmpty { message = String(localized: "Profile name not recognized."); return }
         Task {
             if withSession {
                 if !Session.save(await model.cookies(), account: clean) {
-                    message = "The keychain refused to save."
+                    message = String(localized: "The keychain refused to save.")
                     return
                 }
                 if !remember {
