@@ -2,6 +2,8 @@
 
 A Mac app that saves the images of your own Pinterest account into ordinary folders, and lets you browse, sort and clean up that collection.
 
+[Website](https://gudehus.github.io/PinSaver/) · [Download for Mac](https://github.com/gudehus/PinSaver/releases/latest/download/PinSaver.dmg)
+
 > **Read the [legal notice](#legal-notice) first.** PinSaver is not affiliated with Pinterest, and automated downloading is not permitted by Pinterest's terms.
 
 ## Features
