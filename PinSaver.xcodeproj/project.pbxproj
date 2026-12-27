@@ -216,7 +216,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_DEBUG_DYLIB = NO;
@@ -227,7 +227,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = PinSaver;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Jörg Gudehus ©2026";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PinSaver adds the images you select to the PinSaver album in Photos.";
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = de.gudehus.PinSaver;
 				PRODUCT_NAME = PinSaver;
@@ -245,7 +245,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_DEBUG_DYLIB = NO;
@@ -256,7 +256,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = PinSaver;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Jörg Gudehus ©2026";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PinSaver adds the images you select to the PinSaver album in Photos.";
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = de.gudehus.PinSaver;
 				PRODUCT_NAME = PinSaver;
