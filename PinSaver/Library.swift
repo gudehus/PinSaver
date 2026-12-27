@@ -230,8 +230,38 @@ final class Library: ObservableObject {
     }
 
     /// Moves a file or folder to the Trash.
+    /// Some macOS 26 versions refuse `trashItem` for files in iCloud Drive although the Finder can
+    /// delete them. In that case the item is moved into the user's Trash folder directly.
     private func discard(_ url: URL) throws {
-        try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+        do {
+            try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+        } catch let trashError {
+            guard FileManager.default.fileExists(atPath: url.path) else { throw trashError }
+            do {
+                try moveToTrashFolder(url)
+            } catch {
+                NSLog("PinSaver: trashItem failed: %@; moving to the Trash folder failed: %@",
+                      String(describing: trashError), String(describing: error))
+                throw trashError
+            }
+        }
+    }
+
+    /// Moves an item to ~/.Trash under a name that is not taken yet. Never overwrites anything.
+    private func moveToTrashFolder(_ url: URL) throws {
+        let trash = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".Trash", isDirectory: true)
+        let stem = url.deletingPathExtension().lastPathComponent
+        var target = trash.appendingPathComponent(url.lastPathComponent)
+        if FileManager.default.fileExists(atPath: target.path) {
+            let name = stem + " " + UUID().uuidString.prefix(8)
+            target = trash.appendingPathComponent(url.pathExtension.isEmpty ? name : name + "." + url.pathExtension)
+        }
+        var coordinationError: NSError?
+        var moveError: Error?
+        NSFileCoordinator().coordinate(writingItemAt: url, options: .forMoving, error: &coordinationError) { source in
+            do { try FileManager.default.moveItem(at: source, to: target) } catch { moveError = error }
+        }
+        if let error = moveError ?? coordinationError { throw error }
     }
 
     private func subfolders(_ url: URL) -> [URL] {
@@ -335,6 +365,7 @@ final class Library: ObservableObject {
     func delete(_ urls: [URL]) {
         var hashes: [String] = []
         var failures = 0
+        var reason = ""
         for url in urls {
             let data = CloudFiles.data(url)
             do {
@@ -342,11 +373,13 @@ final class Library: ObservableObject {
                 if let data = data { hashes.append(DeletedList.hash(data)) }
             } catch {
                 failures += 1
+                let details = error as NSError
+                reason = "\(details.localizedDescription) (\(details.domain) \(details.code))"
             }
         }
         do { try DeletedList(base: base).add(hashes) }
         catch { self.error = "The deletion list couldn’t be saved: \(error.localizedDescription)" }
-        if failures > 0 { self.error = "\(failures) image(s) couldn’t be deleted." }
+        if failures > 0 { self.error = "\(failures) image(s) couldn’t be deleted. \(reason)" }
         marked.subtract(urls)
         reloadAlbums()
         announce()

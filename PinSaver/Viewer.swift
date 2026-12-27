@@ -106,17 +106,17 @@ final class ViewerState: ObservableObject, Identifiable {
             if !Task.isCancelled { wrapSymbol = nil }
         }
     }
-    /// Deletes the current image; returns false when none is left.
+    /// Deletes the current image; returns false when none is left or deleting
+    /// failed, so that full screen closes and the error message in the main window is visible.
     func deleteCurrent(_ library: Library) -> Bool {
         guard let url = url else { return false }
         library.delete([url])
-        if !CloudFiles.exists(url) {
-            files.remove(at: index)
-            // Keep the same start image; if it was deleted, its successor takes over.
-            if index < startIndex { startIndex -= 1 }
-            if startIndex >= files.count { startIndex = 0 }
-            if index >= files.count { index = 0 }
-        }
+        if CloudFiles.exists(url) { return false }
+        files.remove(at: index)
+        // Keep the same start image; if it was deleted, its successor takes over.
+        if index < startIndex { startIndex -= 1 }
+        if startIndex >= files.count { startIndex = 0 }
+        if index >= files.count { index = 0 }
         return !files.isEmpty
     }
 }
