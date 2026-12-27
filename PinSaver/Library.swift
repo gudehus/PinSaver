@@ -253,7 +253,7 @@ final class Library: ObservableObject {
         let stem = url.deletingPathExtension().lastPathComponent
         var target = trash.appendingPathComponent(url.lastPathComponent)
         if FileManager.default.fileExists(atPath: target.path) {
-            let name = stem + " " + UUID().uuidString.prefix(8)
+            let name = "\(stem) \(UUID().uuidString.prefix(8))"
             target = trash.appendingPathComponent(url.pathExtension.isEmpty ? name : name + "." + url.pathExtension)
         }
         var coordinationError: NSError?
