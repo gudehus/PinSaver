@@ -1,0 +1,6 @@
+.DS_Store
+Build/
+dist/
+xcuserdata/
+# Personal signing settings (your Apple team ID)
+Local.xcconfig

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinSaver – your pins, as files on your Mac</title>
+<meta name="description" content="Free, open source Mac app that saves the images of your own Pinterest account into ordinary folders. Not affiliated with Pinterest.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:#fbf8f6;--card:#fff;--ink:#1d1a19;--soft:#6d6461;--line:#e8e0dc;--red:#c8102e}
+@media (prefers-color-scheme:dark){:root{--bg:#171413;--card:#221e1c;--ink:#f3edea;--soft:#aaa09c;--line:#3a3330;--red:#ff5266}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px}
+header{text-align:center;padding:64px 0 36px}
+header img{width:112px;height:112px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:22px 0 12px;letter-spacing:-.02em}
+h2{font-size:26px;margin:72px 0 18px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{color:var(--soft);font-size:20px;max-width:620px;margin:0 auto 26px}
+a{color:var(--red)}
+.button{display:inline-block;background:#c8102e;color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600}
+.small{font-size:14px;color:var(--soft);margin-top:12px}
+.window{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.14)}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar b{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.cols{display:grid;grid-template-columns:150px 170px 1fr;min-height:320px;font-size:13px}
+.cols ul{list-style:none;margin:0;padding:12px;border-right:1px solid var(--line)}
+.cols li{padding:5px 8px;border-radius:6px;white-space:nowrap}
+.cols li.on{background:var(--red);color:var(--bg)}
+.grid{columns:4;column-gap:8px;padding:12px}
+.grid i{display:block;margin-bottom:8px;border-radius:5px;aspect-ratio:1/var(--r);background:linear-gradient(160deg,hsl(var(--h) 55% 72%),hsl(var(--h) 45% 45%));break-inside:avoid}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.cols ul{display:none}.grid{columns:3}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cards p{color:var(--soft);font-size:15px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.legal{border-left:3px solid var(--red);padding-left:18px}
+footer{margin-top:72px;padding:24px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.svg" alt="PinSaver icon">
+  <h1>Your pins, as files on your Mac</h1>
+  <p class="lead">PinSaver saves the images of your own Pinterest account into ordinary folders, board by board. Browse them, sort them, clean them up.</p>
+  <a class="button" href="https://github.com/gudehus/PinSaver/releases/latest/download/PinSaver.dmg">Download for Mac</a>
+  <p class="small">Free and open source · macOS 26 or later · signed and notarized<br>Not affiliated with Pinterest. Please read the <a href="#legal">legal notice</a> first.</p>
+</header>
+
+<div class="window" role="img" aria-label="Schematic view of the PinSaver window: accounts, boards and an image grid">
+  <div class="bar"><b></b><b></b><b></b></div>
+  <div class="cols">
+    <ul><li class="on">my-account</li><li>second-account</li></ul>
+    <ul><li class="on">All Pins</li><li>Architecture</li><li>Garden</li><li>Recipes</li><li>Travel</li><li>No board</li></ul>
+    <div class="grid"><i style="--h:205;--r:1.3"></i><i style="--h:32;--r:1"></i><i style="--h:150;--r:1.45"></i><i style="--h:265;--r:1.1"></i><i style="--h:48;--r:1.35"></i><i style="--h:190;--r:0.95"></i><i style="--h:340;--r:1.2"></i><i style="--h:95;--r:1.4"></i><i style="--h:20;--r:1.05"></i><i style="--h:225;--r:1.25"></i><i style="--h:170;--r:1"></i><i style="--h:290;--r:1.3"></i></div>
+  </div>
+</div>
+<p class="small" style="text-align:center">Schematic illustration</p>
+
+<h2>What it does</h2>
+<div class="cards">
+  <div><h3>Folders, not a database</h3><p>Account, board, image. Move the library, back it up or keep it in iCloud Drive.</p></div>
+  <div><h3>Only what is new</h3><p>Images you already have are skipped. Images you deleted stay deleted.</p></div>
+  <div><h3>Several accounts</h3><p>Side by side, each downloading in its own tab, secret boards included when signed in.</p></div>
+  <div><h3>Made for looking</h3><p>Zoomable grid, full screen, keyboard control and sorting by date, source, size and more.</p></div>
+  <div><h3>Details kept</h3><p>Title, description, source and pin date are shown next to the file's own data.</p></div>
+  <div><h3>Private</h3><p>No tracking and no server of its own. Sign-in data stays in your macOS keychain.</p></div>
+</div>
+
+<h2>Understanding the numbers</h2>
+<p>Pinterest counts <strong>pins</strong>. PinSaver saves <strong>images</strong>. After a download you see how each was counted, once per run:</p>
+<table>
+  <tr><td>new</td><td>Images downloaded in this run</td></tr>
+  <tr><td>already there</td><td>Images that are already in your library</td></tr>
+  <tr><td>deleted</td><td>Images you removed earlier; they are not fetched again</td></tr>
+  <tr><td>pins without image</td><td>Pins with no picture to save, such as video-only pins</td></tr>
+  <tr><td>errors</td><td>Images that could not be loaded and boards that could not be read</td></tr>
+  <tr><td>pins checked</td><td>Different pins Pinterest returned</td></tr>
+</table>
+<p style="margin-top:14px">One pin can hold several images, some pins hold none, and the profile's pin count can include pins Pinterest no longer hands out. So the totals rarely match. <a href="https://github.com/gudehus/PinSaver#understanding-the-numbers">More in the guide</a>.</p>
+
+<h2 id="legal">Legal notice</h2>
+<div class="legal">
+  <p>PinSaver is <strong>not affiliated with, endorsed by or sponsored by Pinterest</strong>. Pinterest is a trademark of Pinterest, Inc.</p>
+  <p>Pinterest's <a href="https://policy.pinterest.com/en/terms-of-service">Terms of Service</a> and <a href="https://policy.pinterest.com/en/developer-guidelines">Developer Guidelines</a> do not permit automated downloading without permission. PinSaver uses the website's internal interface. <strong>Your account may be restricted or closed.</strong></p>
+  <p>Images usually belong to their creators. Use PinSaver only for your own account, keep copies for personal use and do not republish them without permission. What private copying allows differs between countries.</p>
+  <p>Pinterest asks other products not to use “Pin” in their names, so this project may have to be renamed or withdrawn. It comes without any warranty and may stop working at any time. This is not legal advice.</p>
+</div>
+
+<footer>
+  © 2026 Jörg Gudehus · <a href="https://github.com/gudehus/PinSaver">Source code</a> · <a href="https://github.com/gudehus/PinSaver/blob/main/LICENSE">MIT License</a>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PinSaver Help</title><style>
+:root { color-scheme: light dark; }
+body { font: 14px/1.55 -apple-system, sans-serif; margin: 28px auto; max-width: 660px; padding: 0 24px; }
+h1 { font-size: 26px; } h2 { font-size: 19px; margin-top: 32px; } h3 { font-size: 15px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 6px 8px; text-align: left; vertical-align: top; }
+code { font-family: ui-monospace, monospace; font-size: 12.5px; }
+blockquote { margin: 0; padding: 8px 14px; border-left: 3px solid #c8232c; }
+a { color: #c8232c; }
+</style></head><body>
+<h1 id="pinsaver">PinSaver</h1>
+<p>A Mac app that saves the images of your own Pinterest account into ordinary folders, and lets you browse, sort and clean up that collection.</p>
+<blockquote><strong>Read the <a href="#legal-notice">legal notice</a> first.</strong> PinSaver is not affiliated with Pinterest, and automated downloading is not permitted by Pinterest's terms.</blockquote>
+<h2 id="features">Features</h2>
+<ul><li>Downloads your boards and board sections into <code>Account/Board/Image</code> folders, including secret boards when you are signed in</li><li>Skips images it already has; images you delete are not downloaded again</li><li>Several accounts side by side, each downloadable in its own tab</li><li>Zoomable thumbnail grid, full screen viewer, multiple selection</li><li>Sort by pin date, download date, title, source, saves, resolution, file size or name</li><li>Inspector with the details Pinterest reports and those of the file</li><li>Adds selected images to a "PinSaver" album in Photos</li><li>The library is just files: move it, back it up or keep it in iCloud Drive</li></ul>
+<h2 id="requirements">Requirements</h2>
+<p>macOS 26 or later.</p>
+<h2 id="installation">Installation</h2>
+<ol><li>Download <code>PinSaver.dmg</code> from the <a href="https://github.com/gudehus/PinSaver/releases/latest">latest release</a>.</li><li>Open it and drag <strong>PinSaver</strong> into <strong>Applications</strong>.</li><li>Start PinSaver.</li></ol>
+<h2 id="getting-started">Getting started</h2>
+<ol><li>Click <strong>Add Account …</strong> and sign in on the Pinterest page that appears.</li><li>Check the profile name (the part after <code>pinterest.com/</code>) and click <strong>Save Sign-in</strong>. You can also add a profile without signing in; then only public boards are downloaded.</li><li>Click <strong>Download</strong> in the toolbar.</li></ol>
+<p>The library is stored in <code>~/Downloads/Pinterest</code>. You can choose another folder in <strong>Settings</strong> (⌘,). If you move an existing library, move the whole folder, including the hidden <code>.pinsaver</code> folder, and then select it in Settings.</p>
+<p>The first download of a large account takes a long time: PinSaver asks Pinterest for one page at a time, with a pause between requests.</p>
+<h2 id="understanding-the-numbers">Understanding the numbers</h2>
+<p>Pinterest counts <strong>pins</strong>. PinSaver saves <strong>images</strong>. The two are not the same, so the totals rarely match.</p>
+<h3 id="in-the-account-list">In the account list</h3>
+<table><tr><th>Number</th><th>Meaning</th></tr><tr><td><strong>Pins</strong></td><td>The pin count Pinterest shows for the profile</td></tr><tr><td><strong>Images downloaded</strong></td><td>Image files currently in that account's folder</td></tr></table>
+<h3 id="in-the-status-line-of-a-download">In the status line of a download</h3>
+<p>For example: <code>12 new, 480 already there, 3 deleted, 25 pins without image, 1 errors · 510 pins checked</code></p>
+<table><tr><th>Number</th><th>Meaning</th></tr><tr><td><strong>new</strong></td><td>Images downloaded in this run</td></tr><tr><td><strong>already there</strong></td><td>Images Pinterest listed that are already in your library</td></tr><tr><td><strong>deleted</strong></td><td>Images you removed earlier; they are not downloaded again</td></tr><tr><td><strong>pins without image</strong></td><td>Pins that offer no picture to save, for example video-only pins</td></tr><tr><td><strong>errors</strong></td><td>Images that could not be loaded, plus boards that could not be read</td></tr><tr><td><strong>pins checked</strong></td><td>Different pins Pinterest returned in this run</td></tr></table>
+<p>The first three and the last two count different things: images on one side, pins on the other. Each image and each pin is counted <strong>once per run</strong>, even if Pinterest lists it more than once.</p>
+<h3 id="why-the-totals-differ">Why the totals differ</h3>
+<ul><li><strong>One pin, several images.</strong> Carousels and multi-page story pins give you more images than pins.</li><li><strong>Pins without a picture.</strong> Video-only pins add to the pin count but not to the images.</li><li><strong>Pins Pinterest does not hand out.</strong> The profile's pin count can include pins that are no longer available, or secret pins when you are not signed in.</li><li><strong>Images only you still have.</strong> If a pin was removed from Pinterest after you saved it, the file stays in your library and is not part of the run's numbers.</li><li><strong>The same picture saved twice.</strong> Two different pins of the same picture are two files.</li></ul>
+<p>Pins that are on no board are stored in the folder <code>No board</code>.</p>
+<h2 id="deleting-images">Deleting images</h2>
+<p>Deleting in PinSaver moves files to the Trash and records a checksum, so the image is not downloaded again. Images you delete in the Finder are not downloaded again either, because PinSaver remembers what it has already fetched. To get one back, restore it from the Trash into its folder.</p>
+<p>Deleting an account can keep or remove its images. If you remove them, a later download fetches them again.</p>
+<h2 id="keyboard-and-mouse">Keyboard and mouse</h2>
+<table><tr><th>Action</th><th>Keys</th></tr><tr><td>Move between accounts, albums and images</td><td>Tab, ⇧Tab</td></tr><tr><td>Move the selection</td><td>Arrow keys (with ⇧ to extend)</td></tr><tr><td>Select several images</td><td>⇧-click, ⌘-click, ⌘A</td></tr><tr><td>Full screen</td><td>Double-click</td></tr><tr><td>Image details</td><td>⌘I</td></tr><tr><td>Delete selected images</td><td>⌫</td></tr><tr><td>Larger or smaller thumbnails</td><td>⌘+, ⌘−, pinch</td></tr><tr><td>New tab</td><td>⌘T</td></tr><tr><td>In full screen</td><td>← → Space to browse, I for details, ⌫ to delete, Esc or double-click to leave</td></tr></table>
+<p>In full screen a circular arrow appears when a full round brings you back to the image you started with.</p>
+<h2 id="privacy">Privacy</h2>
+<ul><li>PinSaver has no analytics, no advertising and no server of its own.</li><li>It connects to Pinterest and its image servers. A third-party sign-in window connects to that provider.</li><li>The session cookies are stored in your macOS keychain.</li><li>If you leave <strong>Remember email and password</strong> switched on, PinSaver reads what you type into the Pinterest login form and stores it in your keychain, so it can fill the form next time. Switch it off if you do not want that.</li><li>Images and their details stay in the folder you chose.</li></ul>
+<h2 id="legal-notice">Legal notice</h2>
+<p>PinSaver is an independent hobby project. It is <strong>not affiliated with, endorsed by or sponsored by Pinterest</strong>. Pinterest is a trademark of Pinterest, Inc.</p>
+<ul><li><strong>Terms of service.</strong> Pinterest's <a href="https://policy.pinterest.com/en/terms-of-service">Terms of Service</a> and <a href="https://policy.pinterest.com/en/developer-guidelines">Developer Guidelines</a> do not permit scraping or automated access without permission. PinSaver uses the website's internal interface. Pinterest may restrict or close your account.</li><li><strong>No official API.</strong> Pinterest's official API does not allow storing the data it returns, so it cannot be used for this purpose. For the same reasons PinSaver is not offered in the App Store.</li><li><strong>Copyright.</strong> Images on Pinterest usually belong to their creators. Saving them does not give you any rights. Keep copies for personal use only and do not publish or share them without permission. What private copying allows differs from country to country.</li><li><strong>Your own account only.</strong> Do not use PinSaver to collect other people's content.</li><li><strong>Name.</strong> Pinterest asks that other products do not use "Pin" in their name. This project may have to be renamed or withdrawn.</li><li><strong>No warranty.</strong> Use PinSaver at your own risk. It can stop working whenever Pinterest changes its website.</li></ul>
+<p>This is not legal advice. You are responsible for how you use the software.</p>
+<h2 id="building-from-source">Building from source</h2>
+<ol><li>Open <code>PinSaver.xcodeproj</code> in Xcode 26 or later.</li><li>To sign with your own team, create <code>Local.xcconfig</code> next to <code>Signing.xcconfig</code> containing <code>DEVELOPMENT_TEAM = YOURTEAMID</code>.</li><li>Run.</li></ol>
+<p><code>scripts/release.sh</code> builds, signs, notarizes and packages the DMG. After editing this README, run <code>python3 scripts/build_help.py</code> to update the in-app help.</p>
+<table><tr><th>File</th><th>Contents</th></tr><tr><td><code>PinSaverApp.swift</code></td><td>App, menus, tabs, keyboard focus</td></tr><tr><td><code>ContentView.swift</code></td><td>Main window and Settings</td></tr><tr><td><code>Library.swift</code></td><td>Accounts, albums, sorting, selection, deletion</td></tr><tr><td><code>Downloader.swift</code></td><td>A download run and its counters</td></tr><tr><td><code>Pinterest.swift</code></td><td>Requests to Pinterest, images of a pin</td></tr><tr><td><code>Login.swift</code></td><td>Sign-in sheet</td></tr><tr><td><code>Storage.swift</code></td><td>Keychain and download records</td></tr><tr><td><code>Metadata.swift</code>, <code>InfoPanel.swift</code></td><td>Pin details and inspector</td></tr><tr><td><code>Viewer.swift</code></td><td>Thumbnails and full screen</td></tr><tr><td><code>PhotoAlbum.swift</code></td><td>Export to Photos</td></tr><tr><td><code>Platform.swift</code></td><td>iCloud Drive file handling</td></tr><tr><td><code>Help.swift</code></td><td>Help window</td></tr></table>
+<h2 id="license">License</h2>
+<p><a href="https://github.com/gudehus/PinSaver/blob/main/LICENSE">MIT</a> © 2026 Jörg Gudehus</p>
+</body></html>
